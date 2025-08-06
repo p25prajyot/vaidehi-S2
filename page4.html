@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uyên Nhi</title>
+    <link rel="shortcut icon" href="./icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="page4.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+    <style>
+        /* Tip styling - bottom right corner */
+        #tip {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            z-index: 999;
+            animation: fadeInOut 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Cute button styling */
+        #cute-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: #ffb6c1;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-family: 'Dancing Script', cursive;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: none; /* hidden at first */
+            z-index: 1000;
+            animation: bounce 1s infinite alternate, glow 2s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px #ffb6c1, 0 0 10px #ff69b4; }
+            100% { box-shadow: 0 0 15px #ff69b4, 0 0 25px #ff1493; }
+        }
+    </style>
+</head>
+<body>
+    <div id="drag-container">
+        <div id="spin-container">
+            <img src="r1.png" alt="">
+            <img src="r2.png" alt="">
+            <img src="r3.png" alt="">
+            <img src="r4.png" alt="">
+            <img src="r5.png" alt="">
+            <img src="r6.png" alt="">
+            <img src="r7.png" alt="">
+            <img src="r8.png" alt="">
+            <img src="r9.png" alt="">
+            <img src="r10.png" alt="">
+            <p>Happy 18th Birthday vaidehi</p>
+        </div>
+        <div id="ground"></div>
+    </div>
+
+    <!-- Tip at bottom-right -->
+    <div id="tip">💡 You can zoom and move with touch & wait for 30sec for next button</div>
+
+    <!-- Cute Button (appears after 30s) -->
+    <button id="cute-btn" onclick="nextPage()">🎁 Surprise</button>
+    
+    <div id="music-container"></div>
+
+    <audio id="myAudio" autoplay playsinline>
+        <source src="setlove.mp3" type="audio/mpeg">
+        <source src="setlove.ogg" type="audio/ogg">
+    </audio>
+
+    <script src="page4.js"></script>
+
+    <script>
+        window.onload = function() {
+            var audio = document.getElementById("myAudio");
+            audio.muted = false;
+            audio.play().catch(function(e) {
+                console.log('Audio playback failed:', e);
+            });
+
+            // Show button after 30 seconds
+            setTimeout(function(){
+                document.getElementById("cute-btn").style.display = "block";
+            }, 30000);
+        };
+
+        function nextPage(){
+            window.location.href = "page5.html"; // Change to your desired link
+        }
+    </script>
+</body>
+</html>

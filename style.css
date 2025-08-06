@@ -1,0 +1,282 @@
+body.midnight-theme {
+  background: radial-gradient(ellipse at bottom, #2c003e 0%, #000000 100%);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.container {
+  padding-top: 100px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #f8f0ff;
+}
+
+.subtext, .footer-msg {
+  font-size: 1.2rem;
+  color: #8842d7;
+}
+#countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; /* space between countdown boxes */
+}
+
+#countdown div {
+  display: inline-block;
+  margin: 0 10px;
+  font-size: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #fff3;
+}
+
+.next-page-btn, .btn-start {
+  margin-top: 30px;
+  display: inline-block;
+  padding: 10px 20px;
+  background: #e91e63;
+  color: white;
+  font-weight: bold;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.next-page-btn:hover, .btn-start:hover {
+  background: #c2185b;
+}
+
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #e91e63;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Add this for floating balloons (reuse from Page 1 or update path accordingly) */
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom right, #1a0028, #330044);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* Centered Container */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+}
+
+/* Text Box */
+.typing-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 30px;
+  width: 80%;
+  max-height: 80vh;
+  overflow-y: auto;
+  font-size: 1.4rem;
+  font-weight: bold;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px #ffffff33;
+  line-height: 1.1;
+  animation: fadeInSoft 2s ease forwards;
+}
+
+.typing-box p {
+  opacity: 0;
+  animation: paragraphFade 1s ease forwards;
+  animation-delay: calc(var(--i) * 1.5s);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+/* Floating Balloons */
+.balloon {
+  position: absolute;
+  width: 80px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.balloon:nth-child(1) { left: 10%; animation-delay: 0s; }
+.balloon:nth-child(2) { left: 30%; animation-delay: 2s; }
+.balloon:nth-child(3) { left: 50%; animation-delay: 4s; }
+.balloon:nth-child(4) { left: 70%; animation-delay: 6s; }
+.balloon:nth-child(5) { left: 90%; animation-delay: 8s; }
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-200px); }
+}
+
+/* Paragraph by Paragraph Animation */
+@keyframes paragraphFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Soft Glowing Fade */
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Button Styling */
+.button-wrapper {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.cake-btn {
+  padding: 12px 24px;
+  font-size: 20px;
+  background-color: #ff69b4;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: background 0.3s ease, transform 0.3s ease;
+  animation: fadeInSoft 2s ease 2s forwards;
+  opacity: 0;
+}
+
+.cake-btn:hover {
+  background-color: #ff1493;
+  transform: scale(1.05);
+}
+.balloons-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.balloon {
+  position: absolute;
+  width: 60px;
+  height: 80px;
+  background-image: url('balloon.png'); /* Or your own balloon image path */
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: floatBalloons 10s linear infinite;
+}
+
+@keyframes floatBalloons {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+.balloons-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0; /* Behind text */
+}
+
+.balloon {
+  position: absolute;
+  width: 60px;
+  height: 80px;
+  background-image: url('balloon.png'); /* Ensure this matches your file name */
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: floatBalloons 10s linear infinite;
+  opacity: 0.9;
+}
+
+@keyframes floatBalloons {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+.floating-balloons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.balloon-img {
+  position: absolute;
+  width: 80px;
+  animation: floatBalloon 8s infinite ease-in-out;
+}
+
+@keyframes floatBalloon {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+#countdown-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}

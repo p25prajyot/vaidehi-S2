@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cake Cutting 🎂</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #4b0082, #2c003e);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+  }
+
+  /* Blur overlay */
+  body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    z-index: -1;
+  }
+
+  /* Title */
+  h1 {
+    font-size: 3em;
+    margin-top: 20px;
+    animation: glow 2s infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ff80ff; }
+    to { text-shadow: 0 0 20px #ff33cc; }
+  }
+
+  /* Floating wishes */
+  .wish {
+    position: absolute;
+    font-size: 1.2em;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  /* Cake image */
+  .cake-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-top: 40px;
+  }
+  .cake-wrapper img {
+    max-width: 400px;
+  }
+
+  /* Flame */
+  .flame {
+    position: absolute;
+    width: 25px;
+    height: 35px;
+    background: radial-gradient(circle, yellow 40%, orange 70%, red 90%);
+    border-radius: 50% 50% 50% 50%;
+    animation: flicker 0.3s infinite alternate;
+    top: -40px;
+    left: 45%;
+  }
+  @keyframes flicker {
+    from { transform: scale(1) translateY(0); opacity: 1; }
+    to { transform: scale(1.2) translateY(-2px); opacity: 0.85; }
+  }
+
+  /* Balloons */
+  .balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 60px;
+    animation: balloonRise 10s linear infinite;
+  }
+  @keyframes balloonRise {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-110vh); }
+  }
+
+  /* Tip */
+  .tip {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.9em;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎉 Happy Birthday Vaidehi 🎉</h1>
+
+<!-- Floating Wishes -->
+<div class="wish" style="left: 10%;">🎂 Happy Birthday!</div>
+<div class="wish" style="left: 30%;">💖 Stay Blessed!</div>
+<div class="wish" style="left: 50%;">🎈 Lots of Love!</div>
+<div class="wish" style="left: 70%;">🌟 Shine Always!</div>
+
+<!-- Cake with flames -->
+<div class="cake-wrapper">
+  <img src="cake.png" alt="Birthday Cake">
+  <div class="flame" id="flame1"></div>
+</div>
+
+<!-- Balloons -->
+<img src="balloon1.png" class="balloon" style="left: 15%; animation-delay: 0s;">
+<img src="balloon1.png" class="balloon" style="left: 35%; animation-delay: 3s;">
+<img src="balloon1.png" class="balloon" style="left: 55%; animation-delay: 6s;">
+<img src="balloon1.png" class="balloon" style="left: 75%; animation-delay: 1.5s;">
+
+<!-- Tip -->
+<div class="tip">💡 Wait for the music to finish!</div>
+
+<!-- Background Music (no loop) -->
+<audio id="bgMusic" autoplay>
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Floating wishes delay
+  document.querySelectorAll('.wish').forEach((wish, i) => {
+    wish.style.animationDelay = `${i * 2}s`;
+  });
+
+  // Redirect when music ends
+  const music = document.getElementById("bgMusic");
+  music.addEventListener("ended", () => {
+    window.location.href = "page4.html";
+  });
+</script>
+
+</body>
+</html>

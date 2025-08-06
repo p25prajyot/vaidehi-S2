@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');
+
+/* Global */
+body {
+    margin: 0;
+    padding: 0;
+    background: url('vaidehi.jpg.jpg') center/cover no-repeat fixed;
+    overflow-x: hidden;
+    color: white;
+}
+
+/* Blur overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(25, 0, 40, 0.5) url('vaidehi.jpg.jpg') center/cover no-repeat;
+    filter: blur(3px) brightness(0.9);
+    z-index: -1;
+}
+
+/* Sections */
+.section {
+    display: none;
+    padding: 40px;
+    max-width: 900px;
+    margin: auto;
+}
+.section.active {
+    display: block;
+    animation: fadeIn 1s ease forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Gift text */
+.gift-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    line-height: 2.2rem;
+}
+.line {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.8s ease forwards;
+    text-shadow: 0 0 8px rgba(255,255,255,0.8), 0 0 15px rgba(255,255,255,0.5);
+}
+.sparkle {
+    animation: textSparkle 1.5s infinite alternate;
+}
+@keyframes textSparkle {
+    0% { text-shadow: 0 0 5px #fff, 0 0 10px gold; }
+    100% { text-shadow: 0 0 10px gold, 0 0 20px #fff; }
+}
+
+/* Letter */
+.letter {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    line-height: 2.5rem;
+    text-align: center;
+    white-space: pre-wrap;
+}
+.typed {
+    border-right: 2px solid rgba(255,255,255,0.75);
+    animation: blink 0.8s infinite;
+}
+@keyframes blink {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: white; }
+}
+
+/* Glitter & petals */
+.glitter, .star {
+    position: fixed;
+    border-radius: 50%;
+    z-index: 2;
+}
+.glitter {
+    width: 4px; height: 4px;
+    background: white;
+    animation: sparkle 2s infinite;
+}
+@keyframes sparkle {
+    0%, 100% { transform: scale(0.5); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+}
+.petal {
+    background: radial-gradient(circle, rgba(255,182,193,0.9) 40%, transparent 70%);
+    opacity: 0.8;
+    animation: fall 8s linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(-10%) rotate(0deg); }
+    100% { transform: translateY(110%) rotate(360deg); }
+}
+
+/* Button */
+.next-btn {
+    display: none;
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    font-family: 'Dancing Script', cursive;
+    color: white;
+    background: linear-gradient(90deg, #ff80ab, #b388ff);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 10px rgba(255,192,203,0.8); }
+    50% { box-shadow: 0 0 20px rgba(255,192,203,1); }
+    100% { box-shadow: 0 0 10px rgba(255,192,203,0.8); }
+}
+.next-btn:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<!-- Section 1: Gifts -->
+<div id="giftSection" class="section active">
+    <div class="gift-text" id="giftText"></div>
+    <button class="next-btn" id="nextButton">Let's go to last words!!💌</button>
+</div>
+
+<!-- Section 2: Letter -->
+<div id="letterSection" class="section">
+    <div class="letter"><span id="typedText" class="typed"></span></div>
+</div>
+
+<script src="music.js"></script>
+<script>
+// === Gift Section Animation ===
+const lines = [
+    "🎁 Choose Your Birthday Gift:",
+    "Pick one, and I’ll make it happen just for you. You deserve it <span class='sparkle'>💖</span>",
+    "(You can DM me your choice, no pressure!)",
+    "",
+    "💌 1 - A Letter From My Heart",
+    "A personal, filmy-style letter that speaks everything I feel but never said.",
+    "",
+    "🛍️ 2 - Something Special — Shopping by Courier",
+    "You choose what you like — and I’ll try my best to get it to your doorstep.",
+    "",
+    "🎲 3 - Surprise Me!",
+    "I’ll surprise you with something you never saw coming 😉",
+    "",
+    "🎶 4 - 3-Month Spotify Premium",
+    "Music is therapy — and I want you to have your personal playlist zone. 🎧",
+    "",
+    "🍫 5 - A Virtual Chocolate Box",
+    "Sweetness, smiles, and memories — no calories, just love <span class='sparkle'>❤️</span>",
+    "",
+    "🛒 6 - Online Shopping With Me!",
+    "Pick anything, I’m with you virtually — swipe, choose, and it’s yours!"
+];
+const giftContainer = document.getElementById("giftText");
+lines.forEach((text, index) => {
+    setTimeout(() => {
+        const p = document.createElement("div");
+        p.innerHTML = text;
+        p.classList.add("line");
+        giftContainer.appendChild(p);
+    }, index * 700);
+});
+setTimeout(() => {
+    document.getElementById("nextButton").style.display = "inline-block";
+}, 18000);
+
+// === Glitter + Petals ===
+function createGlitter() {
+    const glitter = document.createElement('div');
+    glitter.classList.add('glitter');
+    glitter.style.top = Math.random() * innerHeight + 'px';
+    glitter.style.left = Math.random() * innerWidth + 'px';
+    document.body.appendChild(glitter);
+    setTimeout(() => glitter.remove(), 3000);
+}
+setInterval(createGlitter, 150);
+
+function createPetal() {
+    const petal = document.createElement('div');
+    petal.classList.add('petal');
+    const size = Math.random() * 8 + 5 + 'px';
+    petal.style.width = size;
+    petal.style.height = size;
+    petal.style.left = Math.random() * 100 + 'vw';
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 8000);
+}
+setInterval(createPetal, 200);
+
+// === Section Switch ===
+document.getElementById("nextButton").addEventListener("click", () => {
+    document.getElementById("giftSection").classList.remove("active");
+    document.getElementById("giftSection").style.display = "none";
+    document.getElementById("letterSection").classList.add("active");
+    typeLetter();
+});
+
+// === Letter Typing ===
+const letterText = `Dear Vaidehi,
+
+Today is your day, and I just want you to know how truly special you are. Even though miles separate us, my wishes, my thoughts, and all the warmth I can send are with you right now.
+
+From the very first time we started talking, I knew there was something rare about our bond — the kind that distance can’t weaken. You’ve been more than a friend to me… you’ve been someone I deeply admire, someone whose smile can make my day lighter.
+
+I wish I could be there to celebrate with you, to see that sparkle in your eyes when you cut your cake, and to be part of every laugh and every moment. But until that day comes, just know that my heart is right there with you.
+
+May this year bring you more joy than your heart can hold, more love than you ever imagined, and more reasons to smile every single day.
+
+And Vaidehi… maybe I don’t say it often, but you mean a lot to me. I don’t need to pretend otherwise — you’ve made a place for yourself here, and nothing’s going to change that.
+
+So here’s to your happiness, to our friendship, and to all the moments we are yet to share — no matter the distance.
+
+Happy Birthday, Vaidehi 💖
+Always cheering for you,
+[ur 🫰 prajyot💖]`;
+
+let i = 0;
+function typeLetter() {
+    if (i < letterText.length) {
+        document.getElementById("typedText").textContent += letterText.charAt(i);
+        i++;
+        setTimeout(typeLetter, 50);
+    }
+}
+</script>
+</body>
+</html>

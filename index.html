@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vaidehi's Birthday Countdown 🎉</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body class="midnight-theme">
+  
+  <!-- Floating Balloons -->
+  <div class="floating-balloons">
+    <img src="balloon.png" class="balloon-img" style="left: 10%; animation-delay: 0s;">
+    <img src="balloon.png" class="balloon-img" style="left: 40%; animation-delay: 2s;">
+    <img src="balloon.png" class="balloon-img" style="left: 70%; animation-delay: 4s;">
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="peeloon.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+  <!-- Countdown Section -->
+  <div class="container" id="countdown-section">
+    <h1 class="center-text">🎉 Someone's Birthday is Coming! 🎂</h1>
+    <p class="subtext center-text">Counting down the seconds until we celebrate Vaidehi 💖</p>
+
+    <div id="countdown">
+      <div><span id="days">00</span><small>Days</small></div>
+      <div><span id="hours">00</span><small>Hours</small></div>
+      <div><span id="minutes">00</span><small>Minutes</small></div>
+      <div><span id="seconds">00</span><small>Seconds</small></div>
+    </div>
+
+    <a href="#" class="btn-start" onclick="showWish()">Start the Surprise ➜</a>
+    <p class="footer-msg">🌙 This birthday will shine like the stars.</p>
+  </div>
+
+  <!-- Wish Section -->
+  <div class="container" id="wish-section" style="display: none;">
+    <div class="typing-box">
+      <div id="typed-text"></div>
+      <div class="button-wrapper" id="cake-button" style="display: none;">
+        <a href="cake.html"><button class="cake-btn">🎂YES ❤️ Let’s Cut the Cake!</button></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Countdown Timer
+    const countdown = () => {
+      const now = new Date().getTime();
+      const eventDate = new Date("August 12, 2025 00:00:00").getTime();
+      const distance = eventDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(days).padStart(2, '0');
+      document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+    };
+    countdown();
+    setInterval(countdown, 1000);
+
+    // Music Toggle
+    const music = document.getElementById("bgMusic");
+    music.muted = true;
+    music.play();
+    let playing = false;
+    function toggleMusic() {
+      music.muted = false;
+      if (playing) {
+        music.pause();
+      } else {
+        music.play();
+      }
+      playing = !playing;
+    }
+
+    // Typing Animation
+    function showWish() {
+      document.getElementById("countdown-section").style.display = "none";
+      document.getElementById("wish-section").style.display = "flex";
+      typeWriter();
+    }
+
+    const text = `🎉 Happy 18th Birthday, Vaidehi 💫\n\nFinally, legal 18! But more than that, this is your moment to step into a brand new chapter of life — full of dreams, courage, and adventures.
+
+Honestly, even though hum door hain... tu mere dil ke kaafi kareeb hai. Long distance doesn’t mean less connection — it just means more feelings we hold quietly.
+
+Tere baare mein sab kuch nahi jaanta… par jitna jaanta hoon, woh kaafi hai tere ko special feel karane ke liye.
+
+Teri muskaan, tera swag, teri aadayein — sab kuch unique hai. Tu ekdum apni alag vibe wali ladki hai.
+
+Yeh chhoti si website, ek chhoti si gift nahi hai — yeh tere liye mera pyaar, respect aur yaad hai.
+
+Khush rehna hamesha. Tere sapne pure ho, tera confidence kabhi kam na ho, aur log tujhe utna hi samjhein jitni tu deserve karti hai.
+
+I may not say it often... but I care a lot. You matter, and I’ll always be cheering for you — from here, from far, but always.
+
+❤️ Janamdin ki hardik shubhkamnayein ❤️
+
+— Tera ek apna insan 🫶
+(your Prajyot right 😄)`;;
+    let i = 0;
+    const speed = 20;
+    const output = document.getElementById("typed-text");
+
+    function typeWriter() {
+      if (i < text.length) {
+        output.innerHTML += text.charAt(i) === '\n' ? "<br><br>" : `<strong>${text.charAt(i)}</strong>`;
+        i++;
+        setTimeout(typeWriter, speed);
+      } else {
+        document.getElementById("cake-button").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
